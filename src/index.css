@@ -1,0 +1,172 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ivory: #FBF7F2;
+  --color-blush: #F3E3DD;
+  --color-espresso: #2A1620;
+  --color-rose-gold: #B76E79;
+  --color-rose-light: #E6B8A2;
+  --color-champagne: #E8D5B5;
+  --color-taupe: #6F6262;
+  --color-taupe-deep: #524545;
+  --color-hairline: #E9DDD5;
+
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Jost", system-ui, -apple-system, sans-serif;
+  --font-urdu: "Noto Nastaliq Urdu", serif;
+}
+
+@layer base {
+  html {
+    background-color: #FBF7F2;
+    color: #2A1620;
+    font-family: var(--font-sans);
+    font-weight: 300;
+    scroll-behavior: auto;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #FBF7F2;
+    color: #2A1620;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  [dir="rtl"] .font-urdu-auto {
+    font-family: var(--font-urdu);
+    line-height: 2.1;
+  }
+
+  :focus-visible {
+    outline: 2px solid #B76E79;
+    outline-offset: 3px;
+  }
+}
+
+/* Subtle artisanal film-grain texture */
+.film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.035'/%3E%3C/svg%3E");
+}
+
+/* Rose gold metallic gradient text */
+.text-rose-metallic {
+  background: linear-gradient(135deg, #E6B8A2 0%, #B76E79 52%, #9B5460 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.bg-rose-metallic {
+  background: linear-gradient(135deg, #E6B8A2 0%, #B76E79 55%, #A05965 100%);
+}
+
+/* Outlined display typography for marquee & architectural footer */
+.text-outline-rose {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(183, 110, 121, 0.45);
+}
+
+.text-outline-champagne {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(232, 213, 181, 0.25);
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee-scroll 42s linear infinite;
+}
+
+@keyframes marquee-scroll-rtl {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(50%);
+  }
+}
+
+[dir="rtl"] .animate-marquee {
+  animation: marquee-scroll-rtl 42s linear infinite;
+}
+
+/* WhatsApp button gentle bounce every 6s */
+@keyframes wa-gentle-bounce {
+  0%, 82%, 100% {
+    transform: translateY(0);
+  }
+  88% {
+    transform: translateY(-7px);
+  }
+  93% {
+    transform: translateY(0);
+  }
+  96% {
+    transform: translateY(-3px);
+  }
+}
+
+.animate-wa-bounce {
+  animation: wa-gentle-bounce 6s ease-in-out infinite;
+}
+
+@keyframes wa-ring-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  70% {
+    transform: scale(1.42);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.42);
+    opacity: 0;
+  }
+}
+
+.animate-wa-ring {
+  animation: wa-ring-pulse 2.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* Logo sheen sweep */
+@keyframes logo-sheen {
+  0%, 75% {
+    transform: translateX(-140%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(220%) skewX(-20deg);
+  }
+}
+
+.animate-logo-sheen {
+  animation: logo-sheen 7s ease-in-out infinite;
+}
+
+/* Hide default cursor only when custom desktop cursor is active */
+@media (hover: hover) and (pointer: fine) {
+  body.custom-cursor-active,
+  body.custom-cursor-active a,
+  body.custom-cursor-active button {
+    cursor: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-wa-bounce,
+  .animate-wa-ring,
+  .animate-logo-sheen {
+    animation: none !important;
+  }
+}
